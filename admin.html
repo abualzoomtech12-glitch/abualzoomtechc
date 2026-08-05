@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة الإدارة | abu alzoom tech</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body data-page="admin">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-logo" src="abu-alzoom-logo.jfif.jfif" alt="شعار ابو الزووم">
+        abu alzoom tech
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">الصفحة الرئيسية</a>
+        <a href="services.html">الخدمات</a>
+        <a href="updates.html">اخر المستجدات</a>
+        <a href="library.html">مكتبة ابو الزووم تك</a>
+        <a href="about.html">من نحن</a>
+      </nav>
+      <div class="header-actions">
+        <span id="headerUserBadge" class="header-badge"></span>
+        <a id="headerAdminLink" class="btn btn-secondary btn-icon" href="admin.html" title="لوحة الإدارة" style="display:none;">🛡️</a>
+        <a id="headerLoginLink" class="btn btn-secondary" href="login.html">تسجيل دخول</a>
+      </div>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="section-panel">
+      <div class="container admin-grid">
+        <div class="admin-card">
+          <h3>لوحة الإدارة</h3>
+          <p>يمكن لحساب الأدمن فقط إضافة المنشورات الجديدة إلى قسم المستجدات وإدارة حسابات المستخدمين.</p>
+          <form id="newUpdateForm" class="admin-form">
+            <label>
+              عنوان التحديث
+              <input type="text" id="updateTitle" required>
+            </label>
+            <label>
+              نص التحديث
+              <textarea id="updateText" rows="4" required style="resize:vertical;padding:1rem;border-radius:18px;border:1px solid rgba(255,255,255,0.12);background:rgba(255,255,255,0.04);color:#f3f5ff;"></textarea>
+            </label>
+            <label>
+              رابط الصورة (اختياري)
+              <input type="url" id="updateImage" placeholder="https://example.com/image.jpg">
+            </label>
+            <button type="submit" class="btn btn-primary">إضافة تحديث</button>
+          </form>
+          <div style="margin-top:1.5rem;">
+            <button id="logoutBtn" class="btn btn-secondary">تسجيل خروج</button>
+          </div>
+        </div>
+
+        <div class="admin-card">
+          <h3>إدارة الحسابات</h3>
+          <form id="userForm" class="admin-form">
+            <label>
+              اسم المستخدم الجديد
+              <input type="text" id="newUser" required>
+            </label>
+            <label>
+              كلمة المرور
+              <input type="password" id="newPassword" required>
+            </label>
+            <label>
+              نوع الحساب
+              <select id="newRole">
+                <option value="admin">Admin</option>
+                <option value="user">User</option>
+              </select>
+            </label>
+            <button type="submit" class="btn btn-primary">إضافة حساب</button>
+          </form>
+
+          <table class="users-table">
+            <thead>
+              <tr>
+                <th>اسم المستخدم</th>
+                <th>الدور</th>
+                <th>التحكم</th>
+              </tr>
+            </thead>
+            <tbody id="usersTableBody"></tbody>
+          </table>
+          <div class="rgb-highlight" style="margin-top:1.5rem; padding:1.25rem;">
+            <h4 style="margin:0 0 0.75rem;color:#fff;">تحكم بالتحديثات</h4>
+            <p style="margin:0;color:#d8e1ff;line-height:1.7;">هنا يمكنك حذف أي رسالة منشورة وإضافة رسائل جديدة من الأعلى.</p>
+          </div>
+          <div id="updatesManager" style="margin-top:1.5rem;"></div>
+        </div>
+
+        <div class="admin-card">
+          <h3>تحكم الصفحة الرئيسية</h3>
+          <form id="homepageForm" class="admin-form">
+            <label>
+              العنوان الفرعي
+              <input type="text" id="heroSubtitleInput" required>
+            </label>
+            <label>
+              العنوان الرئيسي
+              <input type="text" id="heroTitleInput" required>
+            </label>
+            <label>
+              نص الوصف
+              <textarea id="heroDescriptionInput" rows="3" required style="resize:vertical;padding:1rem;border-radius:18px;border:1px solid rgba(255,255,255,0.12);background:rgba(255,255,255,0.04);color:#f3f5ff;"></textarea>
+            </label>
+            <label>
+              رابط الصورة الرئيسية
+              <input type="url" id="heroImageInput" placeholder="https://example.com/hero.jpg">
+            </label>
+            <label>
+              نص زر 1
+              <input type="text" id="heroBtn1Text" required>
+            </label>
+            <label>
+              رابط زر 1
+              <input type="text" id="heroBtn1Link" required>
+            </label>
+            <label>
+              نص زر 2
+              <input type="text" id="heroBtn2Text" required>
+            </label>
+            <label>
+              رابط زر 2
+              <input type="text" id="heroBtn2Link" required>
+            </label>
+            <label>
+              نص زر 3
+              <input type="text" id="heroBtn3Text" required>
+            </label>
+            <label>
+              رابط زر 3
+              <input type="text" id="heroBtn3Link" required>
+            </label>
+            <button type="submit" class="btn btn-primary">حفظ إعدادات الصفحة الرئيسية</button>
+          </form>
+        </div>
+
+        <div class="admin-card">
+          <h3>تحكم شريط الصور</h3>
+          <form id="stripForm" class="admin-form">
+            <label>
+              عدد الصور الظاهرة
+              <select id="stripVisibleCount">
+                <option value="4">4</option>
+                <option value="5" selected>5</option>
+              </select>
+            </label>
+            <label>
+              روابط أو أسماء الصور (مفصولة بفواصل)
+              <textarea id="stripImagesInput" rows="4" style="resize:vertical;padding:1rem;border-radius:18px;border:1px solid rgba(255,255,255,0.12);background:rgba(255,255,255,0.04);color:#f3f5ff;"></textarea>
+            </label>
+            <button type="submit" class="btn btn-primary">حفظ شريط الصور</button>
+          </form>
+        </div>
+
+        <div class="admin-card">
+          <h3>إدارة مكتبة ابو الزووم تك</h3>
+          <form id="libraryForm" class="admin-form">
+            <label>
+              عنوان العنصر
+              <input type="text" id="libraryTitle" required>
+            </label>
+            <label>
+              وصف العنصر
+              <textarea id="libraryDescription" rows="3" required style="resize:vertical;padding:1rem;border-radius:18px;border:1px solid rgba(255,255,255,0.12);background:rgba(255,255,255,0.04);color:#f3f5ff;"></textarea>
+            </label>
+            <label>
+              رابط الصورة (اختياري)
+              <input type="url" id="libraryImage" placeholder="https://example.com/image.jpg">
+            </label>
+            <button type="submit" class="btn btn-primary">إضافة إلى المكتبة</button>
+          </form>
+          <div id="libraryManager" style="margin-top:1.5rem;"></div>
+        </div>
+
+        <div class="admin-card">
+          <h3>إحصائيات الزوار</h3>
+          <div class="stats-grid" style="margin-top:1rem;">
+            <div class="stat-card">
+              <span id="statDaily">0</span>
+              <p>زوار اليوم</p>
+            </div>
+            <div class="stat-card">
+              <span id="statMonthly">0</span>
+              <p>زوار هذا الشهر</p>
+            </div>
+            <div class="stat-card">
+              <span id="statTotal">0</span>
+              <p>إجمالي الزوار</p>
+            </div>
+          </div>
+          <div class="stats-grid" style="margin-top:1rem;">
+            <div class="stat-card">
+              <span id="statAccounts">0</span>
+              <p>عدد الحسابات</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 abu alzoom tech. جميع الحقوق محفوظة. Developed By : Youssef Ahmed</p>
+      <div class="footer-links">
+        <a href="index.html">الصفحة الرئيسية</a>
+        <a href="services.html">الخدمات</a>
+        <a href="updates.html">اخر المستجدات</a>
+        <a href="about.html">من نحن</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="auth.js"></script>
+</body>
+</html>
